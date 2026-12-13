@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catatan</title>
+<link rel="stylesheet" href="_orin/orin.css">
+<style>
+  body{font:14px/1.5 Inter,system-ui,sans-serif;color:#0a2e36;max-width:560px;margin:0 auto;padding:16px}
+  [data-tema=gelap] body{color:#e3f2f4}
+  form{display:flex;gap:8px}
+  input{flex:1;font:inherit;padding:8px 12px;border:1px solid #9bb8bd;border-radius:8px}
+  ul{list-style:none;padding:0}
+  li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(120,150,155,.3)}
+</style>
+</head>
+<body>
+<form id="isian">
+  <input id="teks" placeholder="Tulis catatan" maxlength="200" aria-label="Catatan baru">
+  <button class="o-tombol utama">Simpan</button>
+</form>
+<ul id="daftar"></ul>
+
+<script src="_orin/orin.js"></script>
+<script>
+var catatan = [];
+var daftar = document.getElementById("daftar"), teks = document.getElementById("teks");
+
+function simpan(){ orin.data.tulis("catatan", catatan).catch(function(){ orin.ui.toast("Gagal menyimpan", true); }); }
+
+function gambar(){
+  daftar.textContent = "";
+  if (!catatan.length) daftar.textContent = "Belum ada catatan.";
+  catatan.forEach(function(isi, i){
+    var li = document.createElement("li"), span = document.createElement("span"), hapus = document.createElement("button");
+    span.textContent = isi;               /* textContent, supaya tulisan pengguna tidak dijalankan sebagai kode */
+    hapus.textContent = "Hapus"; hapus.className = "o-tombol";
+    hapus.onclick = function(){
+      catatan.splice(i, 1); simpan(); gambar();
+      orin.ui.urungkan("Catatan dihapus", function(){ catatan.splice(i, 0, isi); simpan(); gambar(); });
+    };
+    li.append(span, hapus); daftar.append(li);
+  });
+}
+
+document.getElementById("isian").onsubmit = function(e){
+  e.preventDefault();
+  var isi = teks.value.trim(); if (!isi) return;
+  catatan.unshift(isi); teks.value = ""; simpan(); gambar();
+};
+
+orin.data.baca("catatan").then(function(v){ catatan = v || []; gambar(); });
+</script>
+</body>
+</html>

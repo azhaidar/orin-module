@@ -1,0 +1,9 @@
+{
+  "id": "catatan",
+  "nama": "Catatan",
+  "versi": "1.0.0",
+  "kontrak": 1,
+  "grup": "Harian",
+  "deskripsi": "Contoh modul: daftar catatan pendek.",
+  "ikon": ["M5 4h14v16H5z", "M8 9h8M8 13h8M8 17h4"]
+}
