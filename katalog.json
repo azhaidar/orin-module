@@ -1,0 +1,12 @@
+{
+  "modul": [
+    {
+      "id": "waktu",
+      "nama": "Waktu",
+      "versi": "1.9.0",
+      "deskripsi": "Jam, timer, stopwatch, pomodoro, tidur, alarm, dan Progres per subjek.",
+      "zip": "https://github.com/azhaidar/orin-module/releases/download/waktu-1.9.0/waktu-1.9.0.zip",
+      "sha256": "89930ca03f0a40ac28a58aea7ab7226a41ca1de0ab35b6e59b6fcd47ae857cae"
+    }
+  ]
+}

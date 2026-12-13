@@ -1,0 +1,14 @@
+{
+  "id": "waktu",
+  "nama": "Waktu",
+  "versi": "1.9.0",
+  "kontrak": 1,
+  "grup": "Harian",
+  "deskripsi": "Jam, timer, stopwatch, pomodoro, tidur, alarm, dan Progres per subjek. Subjek dan sesi bisa dipakai modul lain.",
+  "ikon": ["M4 13a8 8 0 1 0 16 0 8 8 0 1 0 -16 0", "M12 9v4l2.5 2", "M9 2h6"],
+  "menyediakan": [{ "layanan": "jam", "versi": 1 }, { "layanan": "subjek", "versi": 1 }],
+  "mengumumkan": ["jam.berubah", "jam.sesi-selesai"],
+  "mewarisi": ["workbench.subjects.v1", "workbench.sessions.v1", "workbench.tags.v1", "workbench.focus.v1", "workbench.pomodoro.v1", "workbench.countdown.v1", "workbench.alarms.v1", "workbench.day.v1"],
+  "izin": ["sistem:jam", "detak"],
+  "menimpa": ["jam", "progres"]
+}

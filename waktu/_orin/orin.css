@@ -1,0 +1,34 @@
+/* Gaya dasar modul Orin: token yang sama dengan Orin (orin-baru.css), supaya modul tampak satu keluarga. */
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-700.woff2) format("woff2")}
+:root{--g:#0d8a94;--g2:#0a6572;--gd:#06303a;--t1:#e3f4f6;--t2:#c4e6ea;--bg:#eef6f7;--panel:#fff;--panel-2:#eaf3f5;--line:#d6e6e9;--line-2:#bfd5da;
+  --text:#0a2e36;--muted:#4a6670;--faint:#6b838c;--red:#c0392b;--amber:#a96f00;--green:#12907f;
+  --fs-1:12px;--fs-2:13px;--fs-3:14px;--fs-4:16px;--fs-5:20px;--fs-6:26px;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--r-c:10px;--r-k:16px;
+  --sh:0 1px 2px rgba(6,60,75,.05),0 10px 26px -14px rgba(6,70,85,.32);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;color:var(--text);background:transparent;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.o-uji body{background:var(--bg);padding:var(--sp-5)}
+button,input,select,textarea{font:inherit;color:inherit}
+.o-kartu{background:linear-gradient(90deg,#12a3ae,#1f6fb2) top/100% 3px no-repeat,linear-gradient(180deg,#fff,#fafdfe);border:1px solid var(--line);border-radius:var(--r-k);box-shadow:var(--sh);padding:var(--sp-4)}
+.o-tombol{display:inline-flex;align-items:center;gap:var(--sp-2);height:36px;padding:0 var(--sp-4);border-radius:var(--r-c);border:1px solid var(--line-2);background:#fff;font-weight:600;font-size:var(--fs-2);cursor:pointer}
+.o-tombol:hover{background:var(--t1)}
+.o-tombol.utama{background:linear-gradient(135deg,#12a3ae,var(--g2));border-color:transparent;color:#fff;box-shadow:0 10px 20px -8px rgba(10,101,114,.5)}
+.o-tombol svg,.o-ikon svg{width:18px;height:18px}
+.o-isian{height:36px;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-c);background:#fff;outline:none}
+.o-isian:focus,.o-tombol:focus-visible{border-color:var(--g);box-shadow:0 0 0 3px rgba(13,138,148,.15)}
+.o-redup{color:var(--muted);font-size:var(--fs-2)}
+.o-tabs{display:inline-flex;gap:2px;padding:2px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);margin-bottom:var(--sp-3)}
+.o-tabs button{width:34px;height:26px;border:0;border-radius:8px;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.o-tabs button.on{background:linear-gradient(135deg,#12a3ae,var(--g2));color:#fff}
+.o-tabs svg{width:17px;height:17px}
+.o-toasts{position:fixed;left:50%;bottom:var(--sp-5);transform:translateX(-50%);display:flex;flex-direction:column;gap:var(--sp-2);align-items:center;z-index:50;pointer-events:none}
+.o-toast{pointer-events:auto;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) var(--sp-4);border-radius:var(--r-c);background:var(--gd);color:#fff;font-size:var(--fs-2);box-shadow:var(--sh)}
+.o-toast.buruk{background:var(--red)}
+.o-toast .o-tombol{height:26px;padding:0 var(--sp-3);background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.o-lapisan{position:fixed;inset:0;display:grid;place-items:center;background:rgba(6,48,58,.45);z-index:60}
+.o-dialog{width:min(380px,calc(100vw - 32px));display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-4);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-k);box-shadow:var(--sh)}
+.o-dialog-aksi{display:flex;justify-content:flex-end;gap:var(--sp-2);margin-top:var(--sp-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
